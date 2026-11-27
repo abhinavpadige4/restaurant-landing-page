@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Bella Cucina — Fine Dining Restaurant</title>
+<style>
+:root{--primary:#8B4513;--secondary:#F5DEB3;--accent:#FF6347;--bg:#FFF8F0;--text:#333}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:Georgia,serif}
+header{position:sticky;top:0;z-index:10;background:var(--primary);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem}
+.logo{font-family:Georgia,serif;font-size:1.5rem;font-weight:bold}
+nav a{color:#fff;text-decoration:none;margin-left:1.5rem;font-size:1rem}
+nav a:hover{color:var(--secondary)}
+#menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:4rem 2rem;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover no-repeat}
+.hero h1{font-size:3.5rem;margin-bottom:1rem;text-shadow:2px 2px 8px rgba(0,0,0,.6)}
+.hero p{font-size:1.3rem;max-width:600px;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.9rem 2rem;border-radius:30px;text-decoration:none;font-weight:bold;font-size:1.1rem;transition:transform .2s,background .2s}
+.btn:hover{transform:scale(1.05);background:#e5533d}
+section{padding:4rem 2rem}
+section h2{text-align:center;font-size:2.5rem;color:var(--primary);margin-bottom:2rem}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.menu-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.1);transition:transform .2s}
+.menu-item:hover{transform:translateY(-5px)}
+.menu-item .icon{font-size:3rem;text-align:center;padding:1.5rem;background:var(--secondary)}
+.menu-item .info{padding:1.2rem}
+.menu-item h3{color:var(--primary);margin-bottom:.4rem}
+.menu-item .price{color:var(--accent);font-weight:bold;font-size:1.2rem;margin-top:.5rem}
+.contact{background:var(--secondary)}
+.contact form{max-width:500px;margin:0 auto;background:#fff;padding:2rem;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.contact label{display:block;margin-bottom:.3rem;font-weight:bold}
+.contact input,.contact textarea{width:100%;padding:.7rem;margin-bottom:1rem;border:1px solid #ccc;border-radius:6px;font-size:1rem}
+.contact textarea{resize:vertical;min-height:100px}
+.contact button{width:100%;border:none;cursor:pointer}
+#form-msg{text-align:center;margin-top:1rem;font-weight:bold;color:green}
+footer{background:var(--primary);color:#fff;text-align:center;padding:1.5rem}
+@media(max-width:768px){
+  nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--primary);padding:1rem}
+  nav.open{display:flex}
+  nav a{margin:0.6rem 0}
+  #menu-toggle{display:block}
+  .hero h1{font-size:2.5rem}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  section{padding:3rem 1rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🍽️ La Bella Cucina</div>
+  <button id="menu-toggle" aria-label="Toggle navigation">☰</button>
+  <nav id="nav">
+    <a href="#hero">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <h1>Authentic Italian Dining</h1>
+    <p>Handcrafted pasta, wood-fired pizza, and fine wines in a warm, inviting atmosphere.</p>
+    <a href="#menu" class="btn">View Our Menu</a>
+  </section>
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-grid">
+      <article class="menu-item"><div class="icon">🍝</div><div class="info"><h3>Spaghetti Carbonara</h3><p>Creamy egg sauce, pancetta, pecorino romano, black pepper.</p><p class="price">$18.00</p></div></article>
+      <article class="menu-item"><div class="icon">🍕</div><div class="info"><h3>Margherita Pizza</h3><p>San Marzano tomatoes, fresh mozzarella, basil, olive oil.</p><p class="price">$16.00</p></div></article>
+      <article class="menu-item"><div class="icon">🥗</div><div class="info"><h3>Caprese Salad</h3><p>Heirloom tomatoes, buffalo mozzarella, basil, balsamic glaze.</p><p class="price">$12.00</p></div></article>
+      <article class="menu-item"><div class="icon">🍷</div><div class="info"><h3>Chianti Classico</h3><p>Full-bodied red wine from Tuscany, notes of cherry and spice.</p><p class="price">$14.00</p></div></article>
+      <article class="menu-item"><div class="icon">🍰</div><div class="info"><h3>Tiramisu</h3><p>Espresso-soaked ladyfingers, mascarpone cream, cocoa.</p><p class="price">$9.00</p></div></article>
+      <article class="menu-item"><div class="icon">🍤</div><div class="info"><h3>Seafood Risotto</h3><p>Carnaroli rice, shrimp, mussels, saffron, white wine.</p><p class="price">$24.00</p></div></article>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required minlength="2" placeholder="Your name">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required minlength="10" placeholder="Your message..."></textarea>
+      <button type="submit" class="btn">Send Message</button>
+      <p id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2024 La Bella Cucina. All rights reserved.</p>
+</footer>
+<script>
+const toggle=document.getElementById('menu-toggle');
+const nav=document.getElementById('nav');
+toggle.addEventListener('click',()=>nav.classList.toggle('open'));
+const form=document.getElementById('contact-form');
+const msg=document.getElementById('form-msg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return;}
+  msg.textContent='Thank you! Your message has been sent.';
+  form.reset();
+});
+</script>
+</body>
+</html>
