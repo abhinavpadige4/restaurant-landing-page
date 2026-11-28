@@ -1,65 +1,74 @@
-document.addEventListener('DOMContentLoaded', function () {
-  // Mobile navigation toggle
-  const navToggle = document.querySelector('.nav-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', function () {
-      navMenu.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', navMenu.classList.contains('active'));
-    });
-  }
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Close mobile menu if open
-        if (navMenu && navMenu.classList.contains('active')) {
-          navMenu.classList.remove('active');
-          if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-        }
-      }
-    });
-  });
-
-  // Form submission handler with success message
-  const contactForm = document.querySelector('#contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const formData = new FormData(contactForm);
-      const name = formData.get('name') || '';
-      const email = formData.get('email') || '';
-      const message = formData.get('message') || '';
-
-      // Basic validation
-      if (!name.trim() || !email.trim() || !message.trim()) {
-        showFormMessage('Please fill in all fields.', 'error');
-        return;
-      }
-
-      // Simulate successful submission
-      showFormMessage('Thank you, ' + name.trim() + '! Your message has been sent. We will get back to you soon.', 'success');
-      contactForm.reset();
-    });
-  }
-
-  function showFormMessage(text, type) {
-    let messageEl = document.querySelector('.form-message');
-    if (!messageEl) {
-      messageEl = document.createElement('div');
-      messageEl.className = 'form-message';
-      const form = document.querySelector('#contact-form');
-      if (form) form.appendChild(messageEl);
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('open');
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', !expanded);
+        });
     }
-    messageEl.textContent = text;
-    messageEl.classList.remove('success', 'error');
-    messageEl.classList.add(type);
-    messageEl.style.display = 'block';
-  }
+
+    // Smooth scroll for anchor links
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile nav if open
+                if (navLinks && navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    if (navToggle) {
+                        navToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            }
+        });
+    });
+
+    // Form validation
+    const form = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+
+    if (form && formMessage) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            let valid = true;
+            let errorMessage = '';
+
+            if (!name.value.trim()) {
+                valid = false;
+                errorMessage = 'Please enter your name.';
+            } else if (!email.value.trim() || !isValidEmail(email.value)) {
+                valid = false;
+                errorMessage = 'Please enter a valid email address.';
+            } else if (!message.value.trim()) {
+                valid = false;
+                errorMessage = 'Please enter a message.';
+            }
+
+            if (!valid) {
+                formMessage.textContent = errorMessage;
+                formMessage.style.color = 'red';
+            } else {
+                formMessage.textContent = 'Thank you! Your message has been sent.';
+                formMessage.style.color = 'green';
+                form.reset();
+            }
+        });
+    }
+
+    function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
 });
