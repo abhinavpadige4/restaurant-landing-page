@@ -1,182 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Saffron & Sage — a modern restaurant serving seasonal, farm-to-table cuisine. View our menu and book a table." />
-  <title>Saffron &amp; Sage — Restaurant</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Cucina - Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Navigation -->
-  <header class="site-header" id="top">
-    <nav class="navbar container" aria-label="Main navigation">
-      <a href="#top" class="brand">Saffron <span>&amp;</span> Sage</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#contact" class="btn btn-primary nav-cta">Reserve a Table</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header class="site-header">
+        <nav class="nav-container">
+            <a href="#hero" class="logo">La Bella Cucina</a>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content container">
-      <p class="hero-eyebrow">Farm-to-table · Est. 2012</p>
-      <h1 class="hero-title">Seasonal Flavors,<br />Served with Soul.</h1>
-      <p class="hero-subtitle">
-        Saffron &amp; Sage brings the freshest local ingredients to your table,
-        crafted into unforgettable dishes by our award-winning kitchen.
-      </p>
-      <div class="hero-actions">
-        <a href="#menu" class="btn btn-primary">Explore the Menu</a>
-        <a href="#contact" class="btn btn-outline">Book a Table</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Menu -->
-  <section class="section menu" id="menu">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Our Menu</p>
-        <h2>Featured Dishes</h2>
-        <p class="section-sub">A taste of what our chefs are plating this season.</p>
-      </div>
-
-      <div class="menu-grid">
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Charred Heirloom Salad</h3>
-              <span class="price">$14</span>
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Authentic Italian Cuisine</h1>
+                <p class="hero-subtitle">Experience the flavors of Italy in the heart of the city.</p>
+                <a href="#menu" class="hero-button">View Our Menu</a>
             </div>
-            <p>Roasted heirloom tomatoes, whipped feta, basil oil, and toasted sourdough.</p>
-          </div>
-        </article>
+        </section>
 
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Wood-Fired Margherita</h3>
-              <span class="price">$18</span>
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <h2 class="section-title">Our Menu</h2>
+                <div class="menu-grid">
+                    <article class="menu-item">
+                        <h3 class="menu-item-name">Margherita Pizza</h3>
+                        <p class="menu-item-desc">Fresh mozzarella, tomato sauce, basil, and extra virgin olive oil.</p>
+                        <span class="menu-item-price">$12.99</span>
+                    </article>
+                    <article class="menu-item">
+                        <h3 class="menu-item-name">Spaghetti Carbonara</h3>
+                        <p class="menu-item-desc">Crispy pancetta, egg yolk, pecorino romano, and black pepper.</p>
+                        <span class="menu-item-price">$15.99</span>
+                    </article>
+                    <article class="menu-item">
+                        <h3 class="menu-item-name">Risotto ai Funghi</h3>
+                        <p class="menu-item-desc">Creamy arborio rice with wild mushrooms and parmesan.</p>
+                        <span class="menu-item-price">$18.99</span>
+                    </article>
+                    <article class="menu-item">
+                        <h3 class="menu-item-name">Tiramisu</h3>
+                        <p class="menu-item-desc">Classic Italian dessert with espresso-soaked ladyfingers and mascarpone.</p>
+                        <span class="menu-item-price">$7.99</span>
+                    </article>
+                </div>
             </div>
-            <p>San Marzano tomatoes, fresh mozzarella, basil, and cold-pressed olive oil.</p>
-          </div>
-        </article>
+        </section>
 
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Herb-Crusted Salmon</h3>
-              <span class="price">$26</span>
+        <section id="contact" class="contact-section">
+            <div class="container contact-container">
+                <div class="contact-info">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p>123 Main Street, Flavor Town, FT 12345</p>
+                    <p>Phone: (555) 123-4567</p>
+                    <p>Email: info@labellacucina.com</p>
+                    <p>Hours: Mon-Sat 11am-10pm, Sun 12pm-9pm</p>
+                </div>
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="form-button">Send Message</button>
+                    <p class="form-message" id="form-message" role="alert"></p>
+                </form>
             </div>
-            <p>Pan-seared salmon, lemon beurre blanc, charred asparagus, and dill.</p>
-          </div>
-        </article>
+        </section>
+    </main>
 
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Wild Mushroom Risotto</h3>
-              <span class="price">$22</span>
-            </div>
-            <p>Carnaroli rice, porcini, truffle oil, aged parmesan, and chives.</p>
-          </div>
-        </article>
+    <footer class="site-footer">
+        <p>&copy; 2025 La Bella Cucina. All rights reserved.</p>
+    </footer>
 
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Braised Short Rib</h3>
-              <span class="price">$29</span>
-            </div>
-            <p>Slow-braised beef, red wine glaze, creamy polenta, and gremolata.</p>
-          </div>
-        </article>
-
-        <article class="menu-card">
-          <div class="menu-card-img" style="background-image: url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80');"></div>
-          <div class="menu-card-body">
-            <div class="menu-card-head">
-              <h3>Dark Chocolate Tart</h3>
-              <span class="price">$12</span>
-            </div>
-            <p>Valrhona chocolate, salted caramel, crème fraîche, and cocoa nibs.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Get in Touch</p>
-        <h2>Reserve Your Table</h2>
-        <p class="section-sub">We'd love to host you. Reach out or send us a message.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="info-item">
-            <h3>Address</h3>
-            <p>128 Harvest Lane<br />Portland, OR 97205</p>
-          </div>
-          <div class="info-item">
-            <h3>Phone</h3>
-            <p><a href="tel:+15035550123">(503) 555-0123</a></p>
-          </div>
-          <div class="info-item">
-            <h3>Hours</h3>
-            <p>Mon–Thu: 11am–10pm<br />Fri–Sat: 11am–11pm<br />Sun: 10am–9pm</p>
-          </div>
-        </div>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-            <span class="error" data-error-for="name"></span>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
-            <span class="error" data-error-for="email"></span>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Tell us about your reservation or question..." required></textarea>
-            <span class="error" data-error-for="message"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-          <p class="form-success" id="formSuccess" hidden>Thank you! Your message has been sent. We'll be in touch shortly.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Saffron &amp; Sage. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+    <script defer src="script.js"></script>
 </body>
 </html>
